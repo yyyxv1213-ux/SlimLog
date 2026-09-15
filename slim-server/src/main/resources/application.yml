@@ -1,0 +1,51 @@
+# ============================================================
+# 公共配置：所有环境共享，环境差异写在 application-{env}.yml
+# ============================================================
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: slim-server
+  profiles:
+    active: dev
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+
+# MyBatis-Plus：下划线转驼峰、逻辑删除字段 deleted
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# JWT 认证配置
+jwt:
+  # 生产环境务必用环境变量 JWT_SECRET 覆盖，别用这个默认值
+  secret: ${JWT_SECRET:slimlog-dev-secret-please-change-in-prod-0123456789abcdef}
+  access-expire: 7200        # 访问令牌 2 小时
+  refresh-expire: 604800     # 刷新令牌 7 天
+  header: Authorization
+  prefix: "Bearer "
+
+# 接口限流（内存实现，生产换 Redis）
+rate-limit:
+  login:
+    capacity: 5
+    period: 60
+  default:
+    capacity: 120
+    period: 60
