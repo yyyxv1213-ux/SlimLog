@@ -32,6 +32,11 @@ public class JwtUtil {
     public static final String TYPE_ACCESS = "access";
     public static final String TYPE_REFRESH = "refresh";
 
+    /** access token 有效期（秒），给前端做过期倒计时用 */
+    public long getAccessExpireSeconds() {
+        return accessExpire;
+    }
+
     public String generateAccessToken(Long userId, String username) {
         return buildToken(userId, username, TYPE_ACCESS, accessExpire * 1000);
     }
