@@ -1,0 +1,173 @@
+/** 统一响应包 */
+export interface Result<T = unknown> {
+  code: number
+  message: string
+  data: T
+}
+
+/** 分页结构 */
+export interface PageResult<T> {
+  records: T[]
+  total: number
+  current: number
+  size: number
+}
+
+export interface UserInfo {
+  id: number
+  username: string
+  email: string
+  nickname: string
+  roles: string[]
+}
+
+export interface TokenResponse {
+  accessToken: string
+  refreshToken: string
+  expiresIn: number
+  userInfo: UserInfo
+}
+
+export interface LoginRequest {
+  username: string
+  password: string
+}
+
+export interface RegisterRequest {
+  username: string
+  email: string
+  password: string
+  confirmPassword: string
+  nickname?: string
+}
+
+export interface ProfileVO {
+  userId: number
+  gender: string | null
+  birthday: string | null
+  age: number | null
+  heightCm: number | null
+  activityLevel: string | null
+  goalType: string | null
+  targetWeight: number | null
+  targetDeadline: string | null
+  waterGoalMl: number
+  completed: boolean
+}
+
+export interface ProfileRequest {
+  gender: string
+  birthday: string
+  heightCm: number
+  activityLevel: string
+  goalType?: string
+  targetWeight?: number
+  targetDeadline?: string
+  waterGoalMl?: number
+}
+
+/** 身体指标 */
+export interface BodyMetricRecord {
+  id?: number
+  recordDate: string
+  weightKg: number
+  bodyFatRate?: number | null
+  muscleMass?: number | null
+  visceralFat?: number | null
+  waistCm?: number | null
+  note?: string | null
+}
+
+/** 食物 */
+export interface FoodItem {
+  id: number
+  categoryId: number
+  name: string
+  namePinyin: string
+  calories: number
+  protein: number
+  fat: number
+  carb: number
+  fiber: number
+  sodium: number
+  unitDesc: string
+  unitGrams: number
+  edibleRatio: number
+  isCommon: number
+}
+
+export interface FoodCategory {
+  id: number
+  name: string
+  sort: number
+}
+
+/** 饮食记录明细 */
+export interface DietRecordItem {
+  id?: number
+  dietRecordId?: number
+  foodItemId?: number
+  foodName: string
+  quantityG: number
+  unit?: string
+  calories: number
+  protein: number
+  fat: number
+  carb: number
+  fiber: number
+  sodium: number
+}
+
+export interface DietRecord {
+  id?: number
+  recordDate: string
+  mealType: string
+  items: DietRecordItem[]
+}
+
+/** 运动 */
+export interface ExerciseType {
+  id: number
+  name: string
+  met: number
+  category: string
+}
+
+export interface ExerciseRecord {
+  id?: number
+  recordDate: string
+  exerciseTypeId: number
+  durationMin: number
+  caloriesBurned: number
+  note?: string
+}
+
+/** 营养目标 */
+export interface NutritionTarget {
+  id?: number
+  effectiveDate: string
+  calories: number
+  protein: number
+  fat: number
+  carb: number
+  fiber: number
+  sodium: number
+  waterMl: number
+  source: string
+}
+
+/** 仪表盘当日汇总 */
+export interface DashboardSummary {
+  date: string
+  latestWeight: number | null
+  targetWeight: number | null
+  bmi: number | null
+  weightDelta: number | null
+  intake: NutritionTarget
+  target: NutritionTarget
+  exerciseBurned: number
+  bmr: number
+  waterDrunk: number
+  waterGoal: number
+  profileCompleted: boolean
+}
