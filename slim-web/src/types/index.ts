@@ -78,6 +78,21 @@ export interface BodyMetricRecord {
   note?: string | null
 }
 
+export interface MetricVO extends BodyMetricRecord {
+  bmi: number | null
+  bmiLevel: string | null
+}
+
+export interface MetricRequest {
+  recordDate?: string
+  weightKg: number
+  bodyFatRate?: number | null
+  muscleMass?: number | null
+  visceralFat?: number | null
+  waistCm?: number | null
+  note?: string | null
+}
+
 /** 食物 */
 export interface FoodItem {
   id: number
