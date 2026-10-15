@@ -140,6 +140,28 @@ export interface DietRecord {
   items: DietRecordItem[]
 }
 
+export interface DietItemRequest {
+  foodItemId: number
+  quantityG: number
+  unit?: string
+}
+
+export interface DietSaveRequest {
+  recordDate: string
+  mealType: string
+  items: DietItemRequest[]
+}
+
+export interface DietSummaryVO {
+  calories: number
+  protein: number
+  fat: number
+  carb: number
+  fiber: number
+  sodium: number
+  meals: { mealType: string; calories: number }[]
+}
+
 /** 运动 */
 export interface ExerciseType {
   id: number
