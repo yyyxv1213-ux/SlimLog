@@ -162,6 +162,13 @@ export interface DietSummaryVO {
   meals: { mealType: string; calories: number }[]
 }
 
+export interface SuggestionItem {
+  type: 'good' | 'info' | 'warn'
+  title: string
+  detail: string
+  foods: { id: number; name: string }[]
+}
+
 /** 运动 */
 export interface ExerciseType {
   id: number

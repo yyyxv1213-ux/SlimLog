@@ -13,6 +13,32 @@
       </div>
     </div>
 
+    <!-- 今日饮食建议 -->
+    <div class="card-section" v-if="suggestions.length">
+      <div class="sug-head">
+        <h3 style="margin:0">今日饮食建议</h3>
+        <el-button size="small" text @click="loadSuggestion(true)">刷新建议</el-button>
+      </div>
+      <div class="sug-list">
+        <el-alert
+          v-for="(s, i) in suggestions"
+          :key="i"
+          :title="s.title"
+          :type="alertType(s.type)"
+          :closable="false"
+          show-icon
+          style="margin-bottom: 8px"
+        >
+          <template #default>
+            <div>{{ s.detail }}</div>
+            <div v-if="s.foods && s.foods.length" class="sug-foods">
+              <el-tag v-for="f in s.foods" :key="f.id" size="small" effect="plain" class="food-tag">{{ f.name }}</el-tag>
+            </div>
+          </template>
+        </el-alert>
+      </div>
+    </div>
+
     <!-- 四餐 -->
     <el-row :gutter="12">
       <el-col :span="12" v-for="meal in mealViews" :key="meal.key">
@@ -76,7 +102,8 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { getFoodCategoriesApi, getCommonFoodApi, searchFoodApi } from '@/api/food'
 import { getDietApi, getDietSummaryApi, saveDietApi, deleteDietApi } from '@/api/diet'
-import type { DietRecord, DietRecordItem, DietSummaryVO, FoodCategory, FoodItem } from '@/types'
+import { getSuggestionApi, regenerateSuggestionApi } from '@/api/suggestion'
+import type { DietRecord, DietRecordItem, DietSummaryVO, FoodCategory, FoodItem, SuggestionItem } from '@/types'
 
 const MEALS = [
   { key: 'breakfast', label: '早餐' },
@@ -101,6 +128,7 @@ const selectedCategory = ref<number | undefined>(undefined)
 const foodList = ref<FoodItem[]>([])
 const commonFoods = ref<FoodItem[]>([])
 const categories = ref<FoodCategory[]>([])
+const suggestions = ref<SuggestionItem[]>([])
 
 /** 把当天缺的餐次补上空记录，方便统一渲染 */
 const mealViews = computed(() => {
@@ -124,8 +152,23 @@ async function loadSummary() {
   const s = await getDietSummaryApi(date.value)
   Object.assign(summary, s)
 }
-async function loadAll() {
+async function loadAll(forceSug = false) {
   await Promise.all([loadDiet(), loadSummary()])
+  await loadSuggestion(forceSug)
+}
+
+async function loadSuggestion(force: boolean) {
+  try {
+    suggestions.value = force ? await regenerateSuggestionApi() : await getSuggestionApi(date.value)
+  } catch {
+    suggestions.value = []
+  }
+}
+
+function alertType(t: string): 'success' | 'info' | 'warning' | 'error' {
+  if (t === 'good') return 'success'
+  if (t === 'warn') return 'warning'
+  return 'info'
 }
 
 async function openAddFood(meal: string) {
@@ -163,7 +206,7 @@ async function addFood(food: FoodItem) {
     items.push({ foodItemId: food.id, quantityG: qty, unit: food.unitDesc || undefined })
     await saveDietApi({ recordDate: date.value, mealType: currentMeal.value, items })
     ElMessage.success('已添加')
-    await loadAll()
+    await loadAll(true)
   } catch {
     // 用户取消
   }
@@ -182,7 +225,7 @@ async function removeItem(mealKey: string, itemId: number) {
     await deleteDietApi(r.id!)
   }
   ElMessage.success('已删除')
-  await loadAll()
+  await loadAll(true)
 }
 
 async function clearMeal(meal: { key: string; record: DietRecord }) {
@@ -190,7 +233,7 @@ async function clearMeal(meal: { key: string; record: DietRecord }) {
   if (meal.record.id) {
     await deleteDietApi(meal.record.id)
   }
-  await loadAll()
+  await loadAll(true)
 }
 
 onMounted(loadAll)
@@ -248,4 +291,6 @@ onMounted(loadAll)
 .common-tags { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .tag-label { font-size: 13px; color: #909399; }
 .food-tag { cursor: pointer; }
+.sug-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.sug-foods { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
 </style>
