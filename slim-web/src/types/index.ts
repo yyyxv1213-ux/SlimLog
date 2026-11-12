@@ -169,6 +169,30 @@ export interface SuggestionItem {
   foods: { id: number; name: string }[]
 }
 
+export interface WeightPoint {
+  date: string
+  weight: number
+}
+
+export interface GoalProgressVO {
+  goalType: string
+  startWeight: number | null
+  currentWeight: number | null
+  targetWeight: number | null
+  startDate: string | null
+  deadline: string | null
+  daysElapsed: number | null
+  daysLeft: number | null
+  weightLost: number | null
+  weightRemaining: number | null
+  avgDailyChange: number | null
+  predictedReachDate: string | null
+  onTrack: boolean | null
+  suggestedDailyDeficit: number | null
+  suggestion: string | null
+  history: WeightPoint[]
+}
+
 /** 运动 */
 export interface ExerciseType {
   id: number
