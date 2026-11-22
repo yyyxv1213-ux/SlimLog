@@ -210,6 +210,27 @@ export interface ExerciseRecord {
   note?: string
 }
 
+export interface ExerciseRecordVO extends ExerciseRecord {
+  exerciseTypeName: string
+  met: number
+}
+
+export interface ExerciseRecordRequest {
+  exerciseTypeId: number
+  durationMin: number
+  note?: string
+  recordDate?: string
+}
+
+export interface EnergyBalanceVO {
+  date: string
+  intakeCalories: number
+  burnedCalories: number
+  netCalories: number
+  targetCalories: number | null
+  remaining: number | null
+}
+
 /** 营养目标 */
 export interface NutritionTarget {
   id?: number
