@@ -18,6 +18,8 @@ public class ProfileVO {
     private BigDecimal targetWeight;
     private LocalDate targetDeadline;
     private Integer waterGoalMl;
+    private Integer remindEnabled;
+    private Integer remindIntervalMin;
     /** 基础信息是否完整（能算出 BMR 的最低要求） */
     private Boolean completed;
 
@@ -41,6 +43,10 @@ public class ProfileVO {
     public void setTargetDeadline(LocalDate targetDeadline) { this.targetDeadline = targetDeadline; }
     public Integer getWaterGoalMl() { return waterGoalMl; }
     public void setWaterGoalMl(Integer waterGoalMl) { this.waterGoalMl = waterGoalMl; }
+    public Integer getRemindEnabled() { return remindEnabled; }
+    public void setRemindEnabled(Integer remindEnabled) { this.remindEnabled = remindEnabled; }
+    public Integer getRemindIntervalMin() { return remindIntervalMin; }
+    public void setRemindIntervalMin(Integer remindIntervalMin) { this.remindIntervalMin = remindIntervalMin; }
     public Boolean getCompleted() { return completed; }
     public void setCompleted(Boolean completed) { this.completed = completed; }
 }

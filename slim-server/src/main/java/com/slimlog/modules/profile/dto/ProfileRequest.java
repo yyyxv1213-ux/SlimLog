@@ -40,6 +40,13 @@ public class ProfileRequest {
     @Max(value = 6000, message = "饮水目标不能高于 6000ml")
     private Integer waterGoalMl;
 
+    /** 饮水提醒开关 0/1 */
+    private Integer remindEnabled;
+
+    @Min(value = 15, message = "提醒间隔不能短于 15 分钟")
+    @Max(value = 240, message = "提醒间隔不能长于 240 分钟")
+    private Integer remindIntervalMin;
+
     public String getGender() { return gender; }
     public void setGender(String gender) { this.gender = gender; }
     public LocalDate getBirthday() { return birthday; }
@@ -56,4 +63,8 @@ public class ProfileRequest {
     public void setTargetDeadline(LocalDate targetDeadline) { this.targetDeadline = targetDeadline; }
     public Integer getWaterGoalMl() { return waterGoalMl; }
     public void setWaterGoalMl(Integer waterGoalMl) { this.waterGoalMl = waterGoalMl; }
+    public Integer getRemindEnabled() { return remindEnabled; }
+    public void setRemindEnabled(Integer remindEnabled) { this.remindEnabled = remindEnabled; }
+    public Integer getRemindIntervalMin() { return remindIntervalMin; }
+    public void setRemindIntervalMin(Integer remindIntervalMin) { this.remindIntervalMin = remindIntervalMin; }
 }

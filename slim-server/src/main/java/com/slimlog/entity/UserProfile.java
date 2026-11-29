@@ -43,6 +43,12 @@ public class UserProfile implements Serializable {
     /** 每日饮水目标 ml */
     private Integer waterGoalMl;
 
+    /** 饮水提醒开关 0关 1开 */
+    private Integer remindEnabled;
+
+    /** 饮水提醒间隔（分钟） */
+    private Integer remindIntervalMin;
+
     @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 
@@ -67,6 +73,10 @@ public class UserProfile implements Serializable {
     public void setTargetDeadline(LocalDate targetDeadline) { this.targetDeadline = targetDeadline; }
     public Integer getWaterGoalMl() { return waterGoalMl; }
     public void setWaterGoalMl(Integer waterGoalMl) { this.waterGoalMl = waterGoalMl; }
+    public Integer getRemindEnabled() { return remindEnabled; }
+    public void setRemindEnabled(Integer remindEnabled) { this.remindEnabled = remindEnabled; }
+    public Integer getRemindIntervalMin() { return remindIntervalMin; }
+    public void setRemindIntervalMin(Integer remindIntervalMin) { this.remindIntervalMin = remindIntervalMin; }
     public LocalDateTime getCreateTime() { return createTime; }
     public void setCreateTime(LocalDateTime createTime) { this.createTime = createTime; }
     public LocalDateTime getUpdateTime() { return updateTime; }

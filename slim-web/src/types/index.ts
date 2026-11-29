@@ -52,6 +52,8 @@ export interface ProfileVO {
   targetWeight: number | null
   targetDeadline: string | null
   waterGoalMl: number
+  remindEnabled: number
+  remindIntervalMin: number
   completed: boolean
 }
 
@@ -64,6 +66,8 @@ export interface ProfileRequest {
   targetWeight?: number
   targetDeadline?: string
   waterGoalMl?: number
+  remindEnabled?: number
+  remindIntervalMin?: number
 }
 
 /** 身体指标 */
@@ -229,6 +233,26 @@ export interface EnergyBalanceVO {
   netCalories: number
   targetCalories: number | null
   remaining: number | null
+}
+
+/** 饮水 */
+export interface WaterRecordVO {
+  id: number
+  amountMl: number
+  recordTime: string
+}
+
+export interface WaterDayVO {
+  date: string
+  totalMl: number
+  goalMl: number
+  percent: number
+  records: WaterRecordVO[]
+}
+
+export interface WaterAddRequest {
+  amountMl: number
+  recordDate?: string
 }
 
 /** 营养目标 */

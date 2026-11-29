@@ -45,6 +45,12 @@ public class ProfileService {
         if (request.getWaterGoalMl() != null) {
             profile.setWaterGoalMl(request.getWaterGoalMl());
         }
+        if (request.getRemindEnabled() != null) {
+            profile.setRemindEnabled(request.getRemindEnabled());
+        }
+        if (request.getRemindIntervalMin() != null) {
+            profile.setRemindIntervalMin(request.getRemindIntervalMin());
+        }
         if (isNew) {
             profileMapper.insert(profile);
         } else {
@@ -59,6 +65,8 @@ public class ProfileService {
         if (profile == null) {
             vo.setCompleted(false);
             vo.setWaterGoalMl(1800);
+            vo.setRemindEnabled(0);
+            vo.setRemindIntervalMin(60);
             return vo;
         }
         vo.setGender(profile.getGender());
@@ -69,6 +77,8 @@ public class ProfileService {
         vo.setTargetWeight(profile.getTargetWeight());
         vo.setTargetDeadline(profile.getTargetDeadline());
         vo.setWaterGoalMl(profile.getWaterGoalMl() == null ? 1800 : profile.getWaterGoalMl());
+        vo.setRemindEnabled(profile.getRemindEnabled() == null ? 0 : profile.getRemindEnabled());
+        vo.setRemindIntervalMin(profile.getRemindIntervalMin() == null ? 60 : profile.getRemindIntervalMin());
         if (profile.getBirthday() != null) {
             vo.setAge(Period.between(profile.getBirthday(), LocalDate.now()).getYears());
         }
