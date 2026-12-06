@@ -284,3 +284,32 @@ export interface DashboardSummary {
   waterGoal: number
   profileCompleted: boolean
 }
+
+/** 周报 */
+export interface DailyWeight {
+  date: string
+  weight: number
+}
+
+export interface WeeklyReportVO {
+  weekStart: string
+  weekEnd: string
+  avgWeight: number | null
+  weightDelta: number | null
+  nutritionPassRate: number
+  waterPassRate: number
+  exerciseTotal: number
+  summary: string
+  checkinDays: number
+  dailyWeights: DailyWeight[]
+}
+
+/** 成就 */
+export interface AchievementVO {
+  code: string
+  name: string
+  desc: string
+  icon: string
+  achieved: boolean
+  achievedDate: string | null
+}
