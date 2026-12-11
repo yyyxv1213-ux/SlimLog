@@ -101,7 +101,8 @@
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
-            <scope>test</scope>
+            <!-- runtime：仅 h2 profile（没装 MySQL 的演示环境）用，dev 默认走 MySQL -->
+            <scope>runtime</scope>
         </dependency>
     </dependencies>
 

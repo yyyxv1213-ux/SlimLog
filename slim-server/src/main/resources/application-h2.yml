@@ -1,0 +1,23 @@
+# ============================================================
+# H2 演示环境配置：没装 MySQL 时用，启动加 --spring.profiles.active=h2
+# 内存库 + Flyway 自动建表，重启数据清空（仅用于本地演示/联调）
+# ============================================================
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:slimlog;DB_CLOSE_DELAY=-1;MODE=MySQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+logging:
+  level:
+    com.slimlog: info
+    org.flywaydb: info
