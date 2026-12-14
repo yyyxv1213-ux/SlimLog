@@ -1,0 +1,45 @@
+// 设计 token：颜色 / 圆角 / 阴影 / 字号，全站从这里取，别再硬编码颜色了
+:root {
+  /* 品牌主色：青绿，健康、可信，替掉默认蓝 */
+  --c-primary: #0e9f8b;
+  --c-primary-dark: #0b6e60;
+  --c-primary-soft: #e7f5f2;
+
+  /* 中性色 */
+  --c-bg: #f5f7f8;
+  --c-surface: #ffffff;
+  --c-text: #1f2933;
+  --c-text-sub: #5b6773;
+  --c-text-muted: #9aa4ae;
+  --c-border: #e6eaee;
+  --c-border-soft: #eef1f4;
+
+  /* 语义色（降饱和，长时间看不刺眼） */
+  --c-success: #2ead6a;
+  --c-warning: #e8a33d;
+  --c-danger: #e0584b;
+  --c-info: #3b82f6;
+
+  /* 圆角阶梯 */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-full: 999px;
+
+  /* 阴影三档：卡片 / 悬浮 / 浮层，用柔和多层代替单条硬阴影 */
+  --s-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --s-hover: 0 4px 14px rgba(16, 24, 40, 0.08), 0 2px 6px rgba(16, 24, 40, 0.04);
+  --s-pop: 0 12px 32px rgba(16, 24, 40, 0.12), 0 4px 12px rgba(16, 24, 40, 0.06);
+
+  /* 字号阶梯（保留整体偏大的偏好） */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 15px;
+  --fs-lg: 16px;
+  --fs-xl: 18px;
+  --fs-2xl: 22px;
+  --fs-3xl: 28px;
+  --fs-4xl: 34px;
+}

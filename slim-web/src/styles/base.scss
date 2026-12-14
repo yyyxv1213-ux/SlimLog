@@ -1,0 +1,106 @@
+// 全局基础 + 通用工具类，页面直接复用这些 class，少写重复样式
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: var(--c-bg);
+  color: var(--c-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  font-size: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+::selection {
+  background: var(--c-primary-soft);
+  color: var(--c-primary-dark);
+}
+
+/* 滚动条细一点，不抢视线 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4dae0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b9c2cc;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 页面容器，给点呼吸感 */
+.page-container {
+  padding: 20px;
+}
+
+/* 通用卡片：.card-section / .card 都走这套质感，全项目瞬间统一 */
+.card-section,
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--s-card);
+  transition: box-shadow 0.25s ease;
+}
+.card-section:hover,
+.card:hover {
+  box-shadow: var(--s-hover);
+}
+
+/* 区块标题：左边一条主色竖线，比光秃秃的 h3 有设计感 */
+.section-title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title::before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  background: var(--c-primary);
+  border-radius: 2px;
+}
+
+/* 数字用等宽，对齐好看 */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+.text-sub {
+  color: var(--c-text-sub);
+}
+.text-muted {
+  color: var(--c-text-muted);
+}
+
+/* 让 Element Plus 的文字也跟着大一点 */
+.el-button,
+.el-input__inner,
+.el-select__placeholder,
+.el-form-item__label {
+  font-size: var(--fs-md);
+}

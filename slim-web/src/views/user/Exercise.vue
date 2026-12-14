@@ -3,16 +3,16 @@
     <!-- 能量天平 -->
     <div class="card-section">
       <div class="head-row">
-        <h3>今日能量天平</h3>
-        <el-date-picker v-model="date" type="date" value-format="YYYY-MM-DD" style="width: 160px" @change="loadAll" />
+        <h3 class="section-title" style="margin:0">今日能量天平</h3>
+        <el-date-picker v-model="date" type="date" value-format="YYYY-MM-DD" class="date-picker" @change="loadAll" />
       </div>
       <div class="balance-grid" v-if="balance">
-        <div class="b-item"><div class="b-lbl">饮食摄入</div><div class="b-val">{{ balance.intakeCalories }}<span>kcal</span></div></div>
-        <div class="b-item"><div class="b-lbl">运动消耗</div><div class="b-val green">-{{ balance.burnedCalories }}<span>kcal</span></div></div>
-        <div class="b-item"><div class="b-lbl">净摄入</div><div class="b-val">{{ balance.netCalories }}<span>kcal</span></div></div>
+        <div class="b-item"><div class="b-lbl">饮食摄入</div><div class="b-val num">{{ balance.intakeCalories }}<span>kcal</span></div></div>
+        <div class="b-item"><div class="b-lbl">运动消耗</div><div class="b-val green num">-{{ balance.burnedCalories }}<span>kcal</span></div></div>
+        <div class="b-item"><div class="b-lbl">净摄入</div><div class="b-val num">{{ balance.netCalories }}<span>kcal</span></div></div>
         <div class="b-item">
           <div class="b-lbl">目标剩余</div>
-          <div class="b-val" :class="remainingClass">{{ balance.remaining ?? '--' }}<span>kcal</span></div>
+          <div class="b-val num" :class="remainingClass">{{ balance.remaining ?? '--' }}<span>kcal</span></div>
         </div>
       </div>
       <el-progress
@@ -20,7 +20,7 @@
         :percentage="balancePercent"
         :color="balanceColor"
         :stroke-width="14"
-        style="margin-top: 12px"
+        class="balance-progress"
       />
       <p v-if="balance && balance.targetCalories" class="balance-tip">
         目标 {{ balance.targetCalories }} kcal · {{ balance.remaining != null && balance.remaining >= 0 ? '还可以摄入' : '已超出目标' }}
@@ -29,9 +29,9 @@
 
     <el-row :gutter="16">
       <!-- 添加运动 -->
-      <el-col :span="10">
+      <el-col :xs="24" :md="10">
         <div class="card-section">
-          <h3>记录运动</h3>
+          <h3 class="section-title">记录运动</h3>
           <el-form label-width="80px">
             <el-form-item label="分类">
               <el-radio-group v-model="category" size="small">
@@ -66,9 +66,9 @@
       </el-col>
 
       <!-- 当日记录 -->
-      <el-col :span="14">
+      <el-col :xs="24" :md="14">
         <div class="card-section">
-          <h3>当日运动（共 {{ records.length }} 条）</h3>
+          <h3 class="section-title">当日运动（共 {{ records.length }} 条）</h3>
           <el-empty v-if="!records.length" :image-size="60" description="今天还没运动，动起来吧" />
           <div v-else class="rec-list">
             <div v-for="r in records" :key="r.id" class="rec-item">
@@ -78,7 +78,7 @@
                 <span v-if="r.note" class="rec-note">{{ r.note }}</span>
               </div>
               <div class="rec-right">
-                <span class="rec-kcal">{{ r.caloriesBurned }} kcal</span>
+                <span class="rec-kcal num">{{ r.caloriesBurned }} kcal</span>
                 <el-button type="danger" link @click="onDelete(r.id!)">删除</el-button>
               </div>
             </div>
@@ -137,9 +137,9 @@ const balancePercent = computed(() => {
   return p
 })
 const balanceColor = computed(() => {
-  if (balancePercent.value >= 100) return '#f56c6c'
-  if (balancePercent.value >= 80) return '#e6a23c'
-  return '#67c23a'
+  if (balancePercent.value >= 100) return '#e0584b'
+  if (balancePercent.value >= 80) return '#e8a33d'
+  return '#2ead6a'
 })
 
 async function loadAll() {
@@ -197,30 +197,125 @@ onMounted(loadAll)
 </script>
 
 <style scoped lang="scss">
-.head-row { display: flex; justify-content: space-between; align-items: center; }
-.unit { margin-left: 8px; color: #909399; }
-.estimate { margin-left: 12px; color: #67c23a; font-size: 13px; }
-.hint { font-size: 12px; color: #c0c4cc; margin: 0; }
-.balance-grid { display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
+.head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.date-picker {
+  width: 160px;
+}
+.unit {
+  margin-left: 8px;
+  color: var(--c-text-muted);
+}
+.estimate {
+  margin-left: 12px;
+  color: var(--c-success);
+  font-size: 13px;
+}
+.hint {
+  font-size: 12px;
+  color: var(--c-text-muted);
+  margin: 0;
+}
+.balance-grid {
+  display: flex;
+  gap: 12px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
 .b-item {
-  flex: 1; min-width: 110px; background: #f5f7fa; border-radius: 8px;
-  padding: 14px; text-align: center;
+  flex: 1;
+  min-width: 110px;
+  background: var(--c-bg);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-md);
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.b-lbl { font-size: 12px; color: #909399; }
-.b-val { font-size: 22px; font-weight: 600; margin-top: 6px; }
-.b-val span { font-size: 12px; color: #c0c4cc; margin-left: 3px; font-weight: normal; }
-.b-val.green { color: #67c23a; }
-.b-val.red { color: #f56c6c; }
-.balance-tip { font-size: 12px; color: #909399; margin: 6px 0 0; text-align: center; }
-.rec-list { display: flex; flex-direction: column; gap: 8px; }
+.b-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--s-hover);
+}
+.b-lbl {
+  font-size: 12px;
+  color: var(--c-text-sub);
+}
+.b-val {
+  font-size: 22px;
+  font-weight: 600;
+  margin-top: 6px;
+  color: var(--c-text);
+}
+.b-val span {
+  font-size: 12px;
+  color: var(--c-text-muted);
+  margin-left: 3px;
+  font-weight: normal;
+}
+.b-val.green {
+  color: var(--c-success);
+}
+.b-val.red {
+  color: var(--c-danger);
+}
+.balance-progress {
+  margin-top: 12px;
+}
+.balance-tip {
+  font-size: 12px;
+  color: var(--c-text-sub);
+  margin: 6px 0 0;
+  text-align: center;
+}
+.rec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 .rec-item {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 12px; background: #f5f7fa; border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--c-bg);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-md);
+  transition: background 0.2s ease;
 }
-.rec-main { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.rec-name { font-weight: 600; }
-.rec-meta { color: #606266; font-size: 13px; }
-.rec-note { color: #909399; font-size: 12px; }
-.rec-right { display: flex; align-items: center; gap: 10px; }
-.rec-kcal { color: #67c23a; font-weight: 600; }
+.rec-item:hover {
+  background: var(--c-primary-soft);
+}
+.rec-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rec-name {
+  font-weight: 600;
+  color: var(--c-text);
+}
+.rec-meta {
+  color: var(--c-text-sub);
+  font-size: 13px;
+}
+.rec-note {
+  color: var(--c-text-muted);
+  font-size: 12px;
+}
+.rec-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rec-kcal {
+  color: var(--c-success);
+  font-weight: 600;
+}
 </style>

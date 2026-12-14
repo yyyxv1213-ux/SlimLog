@@ -2,9 +2,9 @@
   <div class="page-container">
     <el-row :gutter="16">
       <!-- 目标设定 -->
-      <el-col :span="10">
+      <el-col :xs="24" :md="10">
         <div class="card-section">
-          <h3>设定我的目标</h3>
+          <h3 class="section-title">设定我的目标</h3>
           <el-form :model="form" label-width="90px">
             <el-form-item label="目标">
               <el-radio-group v-model="form.goalType">
@@ -29,30 +29,30 @@
       </el-col>
 
       <!-- 进度分析 -->
-      <el-col :span="14">
+      <el-col :xs="24" :md="14">
         <div class="card-section">
           <div class="prog-head">
-            <h3>进度分析</h3>
-            <el-tag v-if="progress" :type="progress.onTrack ? 'success' : 'warning'" effect="light">
+            <h3 class="section-title" style="margin-bottom:0">进度分析</h3>
+            <el-tag v-if="progress" :type="progress.onTrack ? 'success' : 'warning'" effect="light" round>
               {{ progress.onTrack ? '按计划进行中' : '需要加把劲' }}
             </el-tag>
           </div>
           <el-empty v-if="!progress" :image-size="60" description="还没分析数据" />
           <template v-else>
             <el-row :gutter="10" class="stat-row">
-              <div class="stat"><div class="lbl">起始</div><div class="val">{{ progress.startWeight ?? '--' }}</div></div>
-              <div class="stat"><div class="lbl">当前</div><div class="val blue">{{ progress.currentWeight ?? '--' }}</div></div>
-              <div class="stat"><div class="lbl">目标</div><div class="val green">{{ progress.targetWeight ?? '--' }}</div></div>
-              <div class="stat"><div class="lbl">已减/增</div><div class="val">{{ progress.weightLost ?? '--' }}</div></div>
-              <div class="stat"><div class="lbl">距目标</div><div class="val">{{ progress.weightRemaining ?? '--' }}</div></div>
-              <div class="stat"><div class="lbl">剩余天数</div><div class="val">{{ progress.daysLeft ?? '--' }}</div></div>
+              <div class="stat"><div class="lbl">起始</div><div class="val num">{{ progress.startWeight ?? '--' }}</div></div>
+              <div class="stat"><div class="lbl">当前</div><div class="val primary num">{{ progress.currentWeight ?? '--' }}</div></div>
+              <div class="stat"><div class="lbl">目标</div><div class="val green num">{{ progress.targetWeight ?? '--' }}</div></div>
+              <div class="stat"><div class="lbl">已减/增</div><div class="val num">{{ progress.weightLost ?? '--' }}</div></div>
+              <div class="stat"><div class="lbl">距目标</div><div class="val num">{{ progress.weightRemaining ?? '--' }}</div></div>
+              <div class="stat"><div class="lbl">剩余天数</div><div class="val num">{{ progress.daysLeft ?? '--' }}</div></div>
             </el-row>
             <div class="prog-info">
-              <span>日均变化：<b>{{ progress.avgDailyChange ?? '--' }} kg</b></span>
+              <span>日均变化：<b class="num">{{ progress.avgDailyChange ?? '--' }} kg</b></span>
               <span v-if="progress.predictedReachDate">预计达成：<b>{{ progress.predictedReachDate }}</b></span>
               <span v-if="progress.suggestedDailyDeficit">建议每日再多消耗：<b class="warn">{{ progress.suggestedDailyDeficit }} kcal</b></span>
             </div>
-            <el-alert :title="progress.suggestion || ''" :type="progress.onTrack ? 'success' : 'warning'" :closable="false" show-icon style="margin-top: 10px" />
+            <el-alert :title="progress.suggestion || ''" :type="progress.onTrack ? 'success' : 'warning'" :closable="false" show-icon class="suggest-alert" />
           </template>
         </div>
       </el-col>
@@ -60,7 +60,7 @@
 
     <!-- 趋势图 -->
     <div class="card-section" v-if="progress && progress.history && progress.history.length">
-      <h3>体重趋势与预测</h3>
+      <h3 class="section-title">体重趋势与预测</h3>
       <VChart :option="chartOption" autoresize style="height: 360px; width: 100%" />
     </div>
   </div>
@@ -152,8 +152,9 @@ const chartOption = computed(() => {
       data: hist,
       smooth: true,
       symbol: 'circle',
-      itemStyle: { color: '#409eff' },
-      areaStyle: { opacity: 0.1 }
+      itemStyle: { color: '#0e9f8b' },
+      lineStyle: { width: 3, color: '#0e9f8b' },
+      areaStyle: { color: 'rgba(14,159,139,0.12)' }
     }
   ]
   if (target != null) {
@@ -162,7 +163,7 @@ const chartOption = computed(() => {
       name: '目标线',
       type: 'line',
       data: [[p.history[0].date, target], [endDate, target]],
-      lineStyle: { type: 'dashed', color: '#67c23a' },
+      lineStyle: { type: 'dashed', color: '#2ead6a', width: 2 },
       symbol: 'none'
     })
   }
@@ -171,16 +172,16 @@ const chartOption = computed(() => {
       name: '预测趋势',
       type: 'line',
       data: [[last.date, last.weight], [p.predictedReachDate, target]],
-      lineStyle: { type: 'dashed', color: '#e6a23c' },
+      lineStyle: { type: 'dashed', color: '#e8a33d', width: 2 },
       symbol: 'none'
     })
   }
   return {
     tooltip: { trigger: 'axis' },
-    legend: { data: series.map((s) => s.name) },
+    legend: { data: series.map((s) => s.name), top: 0 },
     grid: { left: 50, right: 30, top: 40, bottom: 40 },
-    xAxis: { type: 'time' },
-    yAxis: { type: 'value', name: 'kg', scale: true },
+    xAxis: { type: 'time', axisLine: { lineStyle: { color: '#e6eaee' } }, axisLabel: { color: '#7b8794' } },
+    yAxis: { type: 'value', name: 'kg', scale: true, axisLine: { lineStyle: { color: '#e6eaee' } }, axisLabel: { color: '#7b8794' }, splitLine: { lineStyle: { color: '#eef1f4' } } },
     series
   }
 })
@@ -191,22 +192,71 @@ onMounted(async () => {
 </script>
 
 <style scoped lang="scss">
-.unit { margin-left: 8px; color: #909399; }
-.hint { font-size: 12px; color: #c0c4cc; margin: 0; }
-.prog-head { display: flex; justify-content: space-between; align-items: center; }
-.stat-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.unit {
+  margin-left: 8px;
+  color: var(--c-text-muted);
+}
+.hint {
+  font-size: 12px;
+  color: var(--c-text-muted);
+  margin: 0;
+}
+.prog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
 .stat {
-  flex: 1; min-width: 80px; background: #f5f7fa; border-radius: 6px;
-  padding: 10px; text-align: center;
+  flex: 1;
+  min-width: 84px;
+  background: var(--c-bg);
+  border-radius: var(--r-md);
+  padding: 12px 10px;
+  text-align: center;
+  transition: background 0.2s ease;
 }
-.stat .lbl { font-size: 12px; color: #909399; }
-.stat .val { font-size: 20px; font-weight: 600; margin-top: 4px; }
-.stat .val.blue { color: #409eff; }
-.stat .val.green { color: #67c23a; }
+.stat:hover {
+  background: var(--c-primary-soft);
+}
+.stat .lbl {
+  font-size: 12px;
+  color: var(--c-text-sub);
+}
+.stat .val {
+  font-size: 22px;
+  font-weight: 600;
+  margin-top: 6px;
+  color: var(--c-text);
+}
+.stat .val.primary {
+  color: var(--c-primary);
+}
+.stat .val.green {
+  color: var(--c-success);
+}
 .prog-info {
-  display: flex; flex-wrap: wrap; gap: 20px; margin-top: 8px;
-  font-size: 14px; color: #606266;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--c-text-sub);
 }
-.prog-info b { color: #303133; }
-.prog-info .warn { color: #e6a23c; }
+.prog-info b {
+  color: var(--c-text);
+}
+.prog-info .warn {
+  color: var(--c-warning);
+}
+.suggest-alert {
+  margin-top: 12px;
+  border-radius: var(--r-md);
+}
 </style>

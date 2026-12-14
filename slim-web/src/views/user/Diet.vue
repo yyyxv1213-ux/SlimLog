@@ -16,7 +16,7 @@
     <!-- 今日饮食建议 -->
     <div class="card-section" v-if="suggestions.length">
       <div class="sug-head">
-        <h3 style="margin:0">今日饮食建议</h3>
+        <h3 class="section-title" style="margin:0">今日饮食建议</h3>
         <el-button size="small" text @click="loadSuggestion(true)">刷新建议</el-button>
       </div>
       <div class="sug-list">
@@ -27,7 +27,7 @@
           :type="alertType(s.type)"
           :closable="false"
           show-icon
-          style="margin-bottom: 8px"
+          class="sug-alert"
         >
           <template #default>
             <div>{{ s.detail }}</div>
@@ -41,11 +41,11 @@
 
     <!-- 四餐 -->
     <el-row :gutter="12">
-      <el-col :span="12" v-for="meal in mealViews" :key="meal.key">
+      <el-col :xs="24" :sm="12" v-for="meal in mealViews" :key="meal.key">
         <div class="card-section meal-card">
           <div class="meal-head">
             <span class="meal-title">{{ meal.label }}</span>
-            <span class="meal-cal">{{ mealCal(meal.key) }} kcal</span>
+            <span class="meal-cal num">{{ mealCal(meal.key) }} kcal</span>
           </div>
           <el-empty v-if="!meal.record.items.length" :image-size="60" description="还没记录" />
           <div v-else class="food-list">
@@ -68,8 +68,8 @@
     <!-- 添加食物对话框 -->
     <el-dialog v-model="dialogVisible" title="添加食物" width="640px">
       <div class="search-bar">
-        <el-input v-model="searchKeyword" placeholder="搜索食物名称或拼音" clearable @keyup.enter="doSearch" style="width: 240px" />
-        <el-select v-model="selectedCategory" placeholder="全部分类" clearable style="width: 140px" @change="doSearch">
+        <el-input v-model="searchKeyword" placeholder="搜索食物名称或拼音" clearable @keyup.enter="doSearch" class="search-input" />
+        <el-select v-model="selectedCategory" placeholder="全部分类" clearable class="category-select" @change="doSearch">
           <el-option v-for="c in categories" :key="c.id" :label="c.name" :value="c.id" />
         </el-select>
         <el-button type="primary" @click="doSearch">搜索</el-button>
@@ -78,7 +78,7 @@
         <span class="tag-label">常吃：</span>
         <el-tag v-for="f in commonFoods" :key="f.id" class="food-tag" effect="plain" @click="addFood(f)">{{ f.name }}</el-tag>
       </div>
-      <el-table :data="foodList" size="small" max-height="360" style="margin-top: 10px">
+      <el-table :data="foodList" size="small" max-height="360" class="food-table">
         <el-table-column prop="name" label="食物" width="140" />
         <el-table-column label="热量" width="90">
           <template #default="{ row }">{{ row.calories }} kcal</template>
@@ -250,6 +250,7 @@ onMounted(loadAll)
 .summary {
   display: flex;
   gap: 28px;
+  flex-wrap: wrap;
 }
 .sum-item {
   display: flex;
@@ -259,38 +260,108 @@ onMounted(loadAll)
 .sum-item .num {
   font-size: 26px;
   font-weight: 600;
-  color: #409eff;
+  color: var(--c-primary);
 }
 .sum-item .lbl {
   font-size: 12px;
-  color: #909399;
+  color: var(--c-text-sub);
   margin-top: 2px;
 }
-.meal-card { min-height: 180px; }
+.meal-card {
+  min-height: 180px;
+}
 .meal-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 10px;
 }
-.meal-title { font-size: 17px; font-weight: 600; }
-.meal-cal { color: #e6a23c; font-weight: 600; }
-.food-list { display: flex; flex-direction: column; gap: 6px; }
+.meal-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--c-text);
+}
+.meal-cal {
+  color: var(--c-warning);
+  font-weight: 600;
+}
+.food-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 .food-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 10px;
-  background: #f5f7fa;
-  border-radius: 6px;
+  padding: 10px 12px;
+  background: var(--c-bg);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-md);
+  transition: background 0.2s ease;
 }
-.food-name { font-size: 15px; }
-.food-sub { font-size: 12px; color: #909399; }
-.meal-actions { margin-top: 12px; display: flex; gap: 8px; }
-.search-bar { display: flex; gap: 10px; flex-wrap: wrap; }
-.common-tags { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.tag-label { font-size: 13px; color: #909399; }
-.food-tag { cursor: pointer; }
-.sug-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.sug-foods { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+.food-row:hover {
+  background: var(--c-primary-soft);
+}
+.food-name {
+  font-size: 15px;
+  color: var(--c-text);
+}
+.food-sub {
+  font-size: 12px;
+  color: var(--c-text-sub);
+}
+.meal-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+.search-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.search-input {
+  width: 240px;
+}
+.category-select {
+  width: 140px;
+}
+.common-tags {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.tag-label {
+  font-size: 13px;
+  color: var(--c-text-sub);
+}
+.food-tag {
+  cursor: pointer;
+}
+.food-table {
+  margin-top: 10px;
+}
+.sug-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.sug-list {
+  display: flex;
+  flex-direction: column;
+}
+.sug-alert {
+  margin-bottom: 8px;
+  border-radius: var(--r-md);
+}
+.sug-foods {
+  margin-top: 6px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
 </style>

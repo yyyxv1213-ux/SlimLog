@@ -2,16 +2,16 @@
   <div class="page-container">
     <el-row :gutter="16">
       <!-- 进度环 -->
-      <el-col :span="10">
+      <el-col :xs="24" :md="10">
         <div class="card-section">
           <div class="head-row">
-            <h3>今日饮水</h3>
-            <el-date-picker v-model="date" type="date" value-format="YYYY-MM-DD" style="width: 150px" @change="loadWater" />
+            <h3 class="section-title" style="margin-bottom:0">今日饮水</h3>
+            <el-date-picker v-model="date" type="date" value-format="YYYY-MM-DD" class="date-picker" @change="loadWater" />
           </div>
           <div class="ring-wrap">
             <el-progress type="circle" :percentage="day.percent" :width="190" :stroke-width="14" :color="ringColor">
               <div class="ring-text">
-                <div class="ring-num">{{ day.totalMl }}</div>
+                <div class="ring-num num">{{ day.totalMl }}</div>
                 <div class="ring-sub">/ {{ day.goalMl }} ml</div>
               </div>
             </el-progress>
@@ -27,21 +27,21 @@
       </el-col>
 
       <!-- 记录列表 + 设置 -->
-      <el-col :span="14">
+      <el-col :xs="24" :md="14">
         <div class="card-section">
-          <h3>今日记录（{{ day.records.length }} 条）</h3>
+          <h3 class="section-title">今日记录（{{ day.records.length }} 条）</h3>
           <el-empty v-if="!day.records.length" :image-size="50" description="还没喝水，来一杯吧" />
           <div v-else class="rec-list">
             <div v-for="r in day.records" :key="r.id" class="rec-item">
               <span class="rec-time">{{ r.recordTime }}</span>
-              <span class="rec-amount">+{{ r.amountMl }} ml</span>
+              <span class="rec-amount num">+{{ r.amountMl }} ml</span>
               <el-button type="danger" link @click="onDelete(r.id)">删除</el-button>
             </div>
           </div>
         </div>
 
         <div class="card-section">
-          <h3>饮水目标与提醒</h3>
+          <h3 class="section-title">饮水目标与提醒</h3>
           <el-form label-width="110px">
             <el-form-item label="每日目标">
               <el-input-number v-model="remindForm.waterGoalMl" :min="500" :max="6000" :step="100" />
@@ -52,10 +52,10 @@
               <span class="tip">{{ remindForm.remindEnabled ? '已开启' : '已关闭' }}（仅本页面打开时生效）</span>
             </el-form-item>
             <el-form-item label="提醒间隔">
-              <el-select v-model="remindForm.remindIntervalMin" style="width: 140px" :disabled="!remindForm.remindEnabled">
+              <el-select v-model="remindForm.remindIntervalMin" class="interval-select" :disabled="!remindForm.remindEnabled">
                 <el-option v-for="i in intervals" :key="i" :label="`${i} 分钟`" :value="i" />
               </el-select>
-              <el-button size="small" style="margin-left: 10px" @click="testNotify" :disabled="!remindForm.remindEnabled">测试提醒</el-button>
+              <el-button size="small" class="test-btn" @click="testNotify" :disabled="!remindForm.remindEnabled">测试提醒</el-button>
             </el-form-item>
             <el-form-item>
               <el-button type="primary" :loading="saving" @click="saveSettings">保存设置</el-button>
@@ -91,7 +91,7 @@ const remindForm = reactive({
   remindIntervalMin: 60
 })
 
-const ringColor = computed(() => (day.value.percent >= 100 ? '#67c23a' : '#409eff'))
+const ringColor = computed(() => (day.value.percent >= 100 ? '#2ead6a' : '#0e9f8b'))
 
 let timer: number | null = null
 
@@ -205,21 +205,93 @@ onUnmounted(() => {
 </script>
 
 <style scoped lang="scss">
-.head-row { display: flex; justify-content: space-between; align-items: center; }
-.unit { margin-left: 8px; color: #909399; }
-.tip { margin-left: 10px; color: #909399; font-size: 13px; }
-.hint { font-size: 12px; color: #c0c4cc; margin: 0; }
-.ring-wrap { display: flex; justify-content: center; padding: 10px 0; }
-.ring-text { text-align: center; }
-.ring-num { font-size: 32px; font-weight: 700; color: #303133; }
-.ring-sub { font-size: 13px; color: #909399; }
-.quick-add { display: flex; justify-content: center; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
-.custom-add { display: flex; justify-content: center; align-items: center; gap: 10px; }
-.rec-list { display: flex; flex-direction: column; gap: 6px; }
-.rec-item {
-  display: flex; align-items: center; gap: 12px;
-  padding: 10px 12px; background: #f5f7fa; border-radius: 6px;
+.head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
-.rec-time { color: #909399; font-size: 13px; min-width: 50px; }
-.rec-amount { font-weight: 600; color: #409eff; flex: 1; }
+.date-picker {
+  width: 150px;
+}
+.unit {
+  margin-left: 8px;
+  color: var(--c-text-muted);
+}
+.tip {
+  margin-left: 10px;
+  color: var(--c-text-sub);
+  font-size: 13px;
+}
+.hint {
+  font-size: 12px;
+  color: var(--c-text-muted);
+  margin: 0;
+}
+.ring-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+}
+.ring-text {
+  text-align: center;
+}
+.ring-num {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--c-text);
+}
+.ring-sub {
+  font-size: 13px;
+  color: var(--c-text-sub);
+}
+.quick-add {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+.custom-add {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.interval-select {
+  width: 140px;
+}
+.test-btn {
+  margin-left: 10px;
+}
+.rec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rec-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--c-bg);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-md);
+  transition: background 0.2s ease;
+}
+.rec-item:hover {
+  background: var(--c-primary-soft);
+}
+.rec-time {
+  color: var(--c-text-sub);
+  font-size: 13px;
+  min-width: 50px;
+}
+.rec-amount {
+  font-weight: 600;
+  color: var(--c-primary);
+  flex: 1;
+}
 </style>

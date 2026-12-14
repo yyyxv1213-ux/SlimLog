@@ -1,9 +1,14 @@
 <template>
   <div class="page-container">
     <div class="card-section">
-      <h3>个人基础信息</h3>
-      <p class="hint">这些信息用来计算你的基础代谢和每日营养目标，填得越准，建议越靠谱。</p>
-      <el-form ref="formRef" :model="form" :rules="rules" label-width="110px" style="max-width: 520px">
+      <div class="profile-head">
+        <div class="avatar">{{ (nickname || 'U').slice(0, 1).toUpperCase() }}</div>
+        <div class="head-text">
+          <div class="name">{{ nickname || '未设置昵称' }}</div>
+          <div class="hint">这些信息用来计算你的基础代谢和每日营养目标，填得越准，建议越靠谱。</div>
+        </div>
+      </div>
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="110px" class="profile-form">
         <el-form-item label="昵称">
           <el-input v-model="nickname" disabled />
         </el-form-item>
@@ -95,6 +100,45 @@ onMounted(loadProfile)
 </script>
 
 <style scoped lang="scss">
-.hint { color: #909399; font-size: 14px; margin: 0 0 20px; }
-.unit { margin-left: 8px; color: #909399; }
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, var(--c-primary-soft) 0%, #f0f9f7 100%);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-border-soft);
+}
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-full);
+  background: linear-gradient(135deg, var(--c-primary) 0%, var(--c-primary-dark) 100%);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--s-card);
+}
+.head-text .name {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--c-text);
+}
+.profile-form {
+  max-width: 520px;
+}
+.hint {
+  color: var(--c-text-sub);
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+.unit {
+  margin-left: 8px;
+  color: var(--c-text-muted);
+}
 </style>

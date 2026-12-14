@@ -13,30 +13,30 @@
         <div class="target-head">
           <div>
             <div class="lbl">今日热量目标</div>
-            <div class="cal">{{ target.calories }} <span class="unit">kcal</span></div>
+            <div class="cal num">{{ target.calories }} <span class="unit">kcal</span></div>
             <div class="meta">生效日期：{{ target.effectiveDate }} · 来源：{{ target.source === 'calc' ? '自动计算' : '手动' }}</div>
           </div>
           <el-button type="primary" :loading="loading" @click="onRegenerate">重新计算</el-button>
         </div>
         <el-row :gutter="16" class="macro-row">
-          <el-col :span="8">
+          <el-col :xs="24" :sm="8">
             <div class="macro-card protein">
               <div class="m-name">蛋白质</div>
-              <div class="m-val">{{ target.protein }} <span>g</span></div>
+              <div class="m-val num">{{ target.protein }} <span>g</span></div>
               <div class="m-sub">{{ target.protein * 4 }} kcal</div>
             </div>
           </el-col>
-          <el-col :span="8">
+          <el-col :xs="24" :sm="8">
             <div class="macro-card fat">
               <div class="m-name">脂肪</div>
-              <div class="m-val">{{ target.fat }} <span>g</span></div>
+              <div class="m-val num">{{ target.fat }} <span>g</span></div>
               <div class="m-sub">{{ target.fat * 9 }} kcal</div>
             </div>
           </el-col>
-          <el-col :span="8">
+          <el-col :xs="24" :sm="8">
             <div class="macro-card carb">
               <div class="m-name">碳水化合物</div>
-              <div class="m-val">{{ target.carb }} <span>g</span></div>
+              <div class="m-val num">{{ target.carb }} <span>g</span></div>
               <div class="m-sub">{{ target.carb * 4 }} kcal</div>
             </div>
           </el-col>
@@ -44,19 +44,19 @@
       </div>
 
       <el-row :gutter="16">
-        <el-col :span="14">
+        <el-col :xs="24" :md="14">
           <div class="card-section">
-            <h3>宏量营养素占比</h3>
+            <h3 class="section-title">宏量营养素占比</h3>
             <VChart :option="pieOption" autoresize style="height: 320px; width: 100%" />
           </div>
         </el-col>
-        <el-col :span="10">
+        <el-col :xs="24" :md="10">
           <div class="card-section">
-            <h3>其他目标</h3>
+            <h3 class="section-title">其他目标</h3>
             <ul class="other-list">
-              <li><span>膳食纤维</span><b>{{ target.fiber }} g</b></li>
-              <li><span>钠（盐）</span><b>{{ target.sodium }} mg</b></li>
-              <li><span>每日饮水</span><b>{{ target.waterMl }} ml</b></li>
+              <li><span>膳食纤维</span><b class="num">{{ target.fiber }} g</b></li>
+              <li><span>钠（盐）</span><b class="num">{{ target.sodium }} mg</b></li>
+              <li><span>每日饮水</span><b class="num">{{ target.waterMl }} ml</b></li>
             </ul>
             <div class="explain">
               <p>· 热量基于 Mifflin-St Jeor 公式算出基础代谢，再乘活动系数得到每日消耗。</p>
@@ -114,15 +114,16 @@ const pieOption = computed(() => {
   return {
     tooltip: { trigger: 'item', formatter: '{b}: {c} kcal ({d}%)' },
     legend: { bottom: 0 },
+    color: ['#0e9f8b', '#e8a33d', '#3b82f6'],
     series: [{
       type: 'pie',
       radius: ['45%', '72%'],
       avoidLabelOverlap: false,
       label: { formatter: '{b}\n{d}%' },
       data: [
-        { name: '蛋白质', value: t.protein * 4, itemStyle: { color: '#67c23a' } },
-        { name: '脂肪', value: t.fat * 9, itemStyle: { color: '#e6a23c' } },
-        { name: '碳水化合物', value: t.carb * 4, itemStyle: { color: '#409eff' } }
+        { name: '蛋白质', value: t.protein * 4 },
+        { name: '脂肪', value: t.fat * 9 },
+        { name: '碳水化合物', value: t.carb * 4 }
       ]
     }]
   }
@@ -137,34 +138,98 @@ onMounted(load)
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-.target-head .lbl { font-size: 14px; color: #909399; }
-.target-head .cal { font-size: 40px; font-weight: 700; color: #409eff; line-height: 1.2; }
-.target-head .cal .unit { font-size: 18px; font-weight: 400; color: #909399; }
-.target-head .meta { font-size: 12px; color: #c0c4cc; margin-top: 4px; }
-.macro-row { margin-top: 8px; }
+.target-head .lbl {
+  font-size: 14px;
+  color: var(--c-text-sub);
+}
+.target-head .cal {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--c-primary);
+  line-height: 1.2;
+}
+.target-head .cal .unit {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--c-text-sub);
+}
+.target-head .meta {
+  font-size: 12px;
+  color: var(--c-text-muted);
+  margin-top: 4px;
+}
+.macro-row {
+  margin-top: 8px;
+}
 .macro-card {
-  border-radius: 8px;
-  padding: 18px;
+  border-radius: var(--r-lg);
+  padding: 20px;
   color: #fff;
+  box-shadow: var(--s-card);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.macro-card.protein { background: linear-gradient(135deg, #67c23a, #85ce61); }
-.macro-card.fat { background: linear-gradient(135deg, #e6a23c, #efc27a); }
-.macro-card.carb { background: linear-gradient(135deg, #409eff, #66b1ff); }
-.macro-card .m-name { font-size: 14px; opacity: 0.9; }
-.macro-card .m-val { font-size: 30px; font-weight: 600; margin: 6px 0; }
-.macro-card .m-val span { font-size: 14px; font-weight: 400; opacity: 0.85; }
-.macro-card .m-sub { font-size: 12px; opacity: 0.85; }
-.other-list { list-style: none; padding: 0; margin: 0 0 16px; }
+.macro-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--s-hover);
+}
+.macro-card.protein {
+  background: linear-gradient(135deg, #0e9f8b 0%, #0b6e60 100%);
+}
+.macro-card.fat {
+  background: linear-gradient(135deg, #e8a33d 0%, #c9852a 100%);
+}
+.macro-card.carb {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+.macro-card .m-name {
+  font-size: 14px;
+  opacity: 0.9;
+}
+.macro-card .m-val {
+  font-size: 32px;
+  font-weight: 600;
+  margin: 6px 0;
+}
+.macro-card .m-val span {
+  font-size: 14px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+.macro-card .m-sub {
+  font-size: 12px;
+  opacity: 0.85;
+}
+.other-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
 .other-list li {
   display: flex;
   justify-content: space-between;
-  padding: 10px 0;
-  border-bottom: 1px dashed #eee;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--c-border);
   font-size: 15px;
+  color: var(--c-text-sub);
 }
-.other-list b { color: #303133; }
-.explain { font-size: 12px; color: #909399; line-height: 1.8; }
-.explain p { margin: 0; }
-.guide { text-align: center; }
+.other-list b {
+  color: var(--c-text);
+}
+.explain {
+  font-size: 12px;
+  color: var(--c-text-sub);
+  line-height: 1.9;
+  background: var(--c-bg);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+}
+.explain p {
+  margin: 0;
+}
+.guide {
+  text-align: center;
+}
 </style>

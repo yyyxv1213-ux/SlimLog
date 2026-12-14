@@ -3,7 +3,7 @@
     <!-- 周报 -->
     <div class="card-section">
       <div class="head-row">
-        <h3>健康周报</h3>
+        <h3 class="section-title" style="margin-bottom:0">健康周报</h3>
         <div class="week-switch">
           <el-button size="small" @click="changeWeek(-1)">上一周</el-button>
           <span class="week-label">{{ offset === 0 ? '本周' : offset === -1 ? '上周' : offset + ' 周前' }}</span>
@@ -13,27 +13,27 @@
       <div class="range" v-if="report">{{ report.weekStart }} ~ {{ report.weekEnd }}</div>
 
       <div v-loading="loading" class="report-grid">
-        <div class="r-card"><div class="r-lbl">平均体重</div><div class="r-val">{{ report?.avgWeight ?? '--' }}<span>kg</span></div></div>
+        <div class="r-card"><div class="r-lbl">平均体重</div><div class="r-val num">{{ report?.avgWeight ?? '--' }}<span>kg</span></div></div>
         <div class="r-card">
           <div class="r-lbl">体重变化</div>
-          <div class="r-val" :class="deltaClass">{{ report?.weightDelta != null ? (report.weightDelta > 0 ? '+' : '') + report.weightDelta : '--' }}<span>kg</span></div>
+          <div class="r-val num" :class="deltaClass">{{ report?.weightDelta != null ? (report.weightDelta > 0 ? '+' : '') + report.weightDelta : '--' }}<span>kg</span></div>
         </div>
-        <div class="r-card"><div class="r-lbl">营养达标率</div><div class="r-val">{{ report?.nutritionPassRate ?? '--' }}<span>%</span></div></div>
-        <div class="r-card"><div class="r-lbl">饮水达标率</div><div class="r-val">{{ report?.waterPassRate ?? '--' }}<span>%</span></div></div>
-        <div class="r-card"><div class="r-lbl">运动消耗</div><div class="r-val">{{ report?.exerciseTotal ?? '--' }}<span>kcal</span></div></div>
-        <div class="r-card"><div class="r-lbl">打卡天数</div><div class="r-val">{{ report?.checkinDays ?? '--' }}<span>/7</span></div></div>
+        <div class="r-card"><div class="r-lbl">营养达标率</div><div class="r-val num">{{ report?.nutritionPassRate ?? '--' }}<span>%</span></div></div>
+        <div class="r-card"><div class="r-lbl">饮水达标率</div><div class="r-val num">{{ report?.waterPassRate ?? '--' }}<span>%</span></div></div>
+        <div class="r-card"><div class="r-lbl">运动消耗</div><div class="r-val num">{{ report?.exerciseTotal ?? '--' }}<span>kcal</span></div></div>
+        <div class="r-card"><div class="r-lbl">打卡天数</div><div class="r-val num">{{ report?.checkinDays ?? '--' }}<span>/7</span></div></div>
       </div>
 
-      <div v-if="report" style="margin-top: 12px">
+      <div v-if="report" class="chart-wrap">
         <VChart v-if="report.dailyWeights && report.dailyWeights.length" :option="chartOption" autoresize style="height: 240px; width: 100%" />
         <el-alert v-else title="本周还没有体重记录，去记录一下吧" type="info" :closable="false" show-icon />
       </div>
-      <el-alert v-if="report?.summary" :title="report.summary" type="success" :closable="false" show-icon style="margin-top: 12px" />
+      <el-alert v-if="report?.summary" :title="report.summary" type="success" :closable="false" show-icon class="summary-alert" />
     </div>
 
     <!-- 成就 -->
     <div class="card-section">
-      <h3>我的成就（{{ achievedCount }}/{{ achievements.length }}）</h3>
+      <h3 class="section-title">我的成就（{{ achievedCount }}/{{ achievements.length }}）</h3>
       <div class="badge-grid">
         <div v-for="a in achievements" :key="a.code" class="badge" :class="{ on: a.achieved }">
           <div class="badge-icon">{{ a.icon }}</div>
@@ -65,7 +65,7 @@ const achievedCount = computed(() => achievements.value.filter((a) => a.achieved
 const deltaClass = computed(() => {
   const d = report.value?.weightDelta
   if (d == null) return ''
-  return d < 0 ? 'green' : d > 0 ? 'red' : ''
+  return d < 0 ? 'down' : d > 0 ? 'up' : ''
 })
 
 const chartOption = computed(() => {
@@ -73,16 +73,17 @@ const chartOption = computed(() => {
   return {
     tooltip: { trigger: 'axis' },
     grid: { left: 50, right: 30, top: 20, bottom: 40 },
-    xAxis: { type: 'time' },
-    yAxis: { type: 'value', name: 'kg', scale: true },
+    xAxis: { type: 'time', axisLine: { lineStyle: { color: '#e6eaee' } }, axisLabel: { color: '#7b8794' } },
+    yAxis: { type: 'value', name: 'kg', scale: true, axisLine: { lineStyle: { color: '#e6eaee' } }, axisLabel: { color: '#7b8794' }, splitLine: { lineStyle: { color: '#eef1f4' } } },
     series: [
       {
         name: '体重',
         type: 'line',
         smooth: true,
         data: report.value.dailyWeights.map((d) => [d.date, d.weight]),
-        itemStyle: { color: '#409eff' },
-        areaStyle: { opacity: 0.1 }
+        itemStyle: { color: '#0e9f8b' },
+        lineStyle: { width: 3, color: '#0e9f8b' },
+        areaStyle: { color: 'rgba(14,159,139,0.12)' }
       }
     ]
   }
@@ -119,26 +120,121 @@ onMounted(() => {
 </script>
 
 <style scoped lang="scss">
-.head-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-.week-switch { display: flex; align-items: center; gap: 10px; }
-.week-label { font-weight: 600; min-width: 50px; text-align: center; }
-.range { color: #909399; font-size: 13px; margin: 6px 0 12px; }
-.report-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.r-card { background: #f5f7fa; border-radius: 8px; padding: 14px; text-align: center; }
-.r-lbl { font-size: 12px; color: #909399; }
-.r-val { font-size: 22px; font-weight: 600; margin-top: 6px; }
-.r-val span { font-size: 12px; color: #c0c4cc; margin-left: 3px; font-weight: normal; }
-.r-val.green { color: #67c23a; }
-.r-val.red { color: #f56c6c; }
-.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
-.badge {
-  border: 1px solid #ebeef5; border-radius: 8px; padding: 14px 8px;
-  text-align: center; background: #fafafa; opacity: 0.5; filter: grayscale(0.6);
+.head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
 }
-.badge.on { background: #fff; border-color: #67c23a; opacity: 1; filter: none; box-shadow: 0 2px 8px rgba(103,194,58,0.15); }
-.badge-icon { font-size: 32px; }
-.badge-name { font-weight: 600; margin-top: 6px; }
-.badge-desc { font-size: 12px; color: #909399; margin-top: 3px; }
-.badge-date { font-size: 11px; color: #c0c4cc; margin-top: 6px; }
-.badge.on .badge-date { color: #67c23a; }
+.week-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.week-label {
+  font-weight: 600;
+  min-width: 50px;
+  text-align: center;
+  color: var(--c-primary-dark);
+}
+.range {
+  color: var(--c-text-sub);
+  font-size: 13px;
+  margin: 6px 0 14px;
+}
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.r-card {
+  background: var(--c-bg);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-md);
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.r-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--s-hover);
+}
+.r-lbl {
+  font-size: 12px;
+  color: var(--c-text-sub);
+}
+.r-val {
+  font-size: 24px;
+  font-weight: 600;
+  margin-top: 6px;
+  color: var(--c-text);
+}
+.r-val span {
+  font-size: 12px;
+  color: var(--c-text-muted);
+  margin-left: 3px;
+  font-weight: normal;
+}
+.r-val.down {
+  color: var(--c-success);
+}
+.r-val.up {
+  color: var(--c-danger);
+}
+.chart-wrap {
+  margin-top: 14px;
+}
+.summary-alert {
+  margin-top: 14px;
+  border-radius: var(--r-md);
+}
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.badge {
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-md);
+  padding: 16px 10px;
+  text-align: center;
+  background: var(--c-bg);
+  opacity: 0.55;
+  filter: grayscale(0.7);
+  transition: all 0.25s ease;
+}
+.badge.on {
+  background: var(--c-surface);
+  border-color: var(--c-primary);
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 4px 14px rgba(14, 159, 139, 0.18);
+}
+.badge-icon {
+  font-size: 30px;
+  line-height: 1;
+}
+.badge-name {
+  font-weight: 600;
+  margin-top: 8px;
+  color: var(--c-text);
+}
+.badge-desc {
+  font-size: 12px;
+  color: var(--c-text-sub);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.badge-date {
+  font-size: 11px;
+  color: var(--c-text-muted);
+  margin-top: 8px;
+}
+.badge.on .badge-date {
+  color: var(--c-primary);
+  font-weight: 500;
+}
 </style>

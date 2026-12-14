@@ -2,9 +2,9 @@
   <div class="page-container">
     <el-row :gutter="16">
       <!-- 左侧：录入 -->
-      <el-col :span="10">
+      <el-col :xs="24" :md="10">
         <div class="card-section">
-          <h3>记录今日指标</h3>
+          <h3 class="section-title">记录今日指标</h3>
           <el-form ref="formRef" :model="form" :rules="rules" label-width="90px">
             <el-form-item label="日期" prop="recordDate">
               <el-date-picker v-model="form.recordDate" type="date" value-format="YYYY-MM-DD" style="width: 100%" />
@@ -36,27 +36,27 @@
       </el-col>
 
       <!-- 右侧：最新概览 -->
-      <el-col :span="14">
+      <el-col :xs="24" :md="14">
         <div class="card-section">
-          <h3>最新指标</h3>
+          <h3 class="section-title">最新指标</h3>
           <el-empty v-if="!latest" description="还没有记录，先在左边记一条吧" />
           <template v-else>
             <el-row :gutter="12" class="overview">
               <div class="stat">
                 <div class="label">当前体重</div>
-                <div class="value">{{ latest.weightKg }} <span class="unit">kg</span></div>
+                <div class="value num">{{ latest.weightKg }} <span class="unit">kg</span></div>
                 <div class="delta" :class="deltaClass">
                   {{ deltaText }}
                 </div>
               </div>
               <div class="stat">
                 <div class="label">BMI</div>
-                <div class="value">{{ latest.bmi ?? '--' }}</div>
+                <div class="value num">{{ latest.bmi ?? '--' }}</div>
                 <el-tag v-if="latest.bmiLevel" :type="bmiTagType(latest.bmiLevel)" effect="light">{{ latest.bmiLevel }}</el-tag>
               </div>
               <div class="stat">
                 <div class="label">体脂率</div>
-                <div class="value">{{ latest.bodyFatRate ?? '--' }} <span class="unit">%</span></div>
+                <div class="value num">{{ latest.bodyFatRate ?? '--' }} <span class="unit">%</span></div>
               </div>
               <div class="stat">
                 <div class="label">记录日期</div>
@@ -72,7 +72,7 @@
     <!-- 趋势图 -->
     <div class="card-section">
       <div class="chart-header">
-        <h3>体重 / 体脂趋势</h3>
+        <h3 class="section-title" style="margin-bottom:0">体重 / 体脂趋势</h3>
         <el-radio-group v-model="rangeDays" size="small" @change="loadList">
           <el-radio-button :value="7">近 7 天</el-radio-button>
           <el-radio-button :value="30">近 30 天</el-radio-button>
@@ -84,7 +84,7 @@
 
     <!-- 历史表格 -->
     <div class="card-section">
-      <h3>历史记录</h3>
+      <h3 class="section-title">历史记录</h3>
       <el-table :data="list" stripe style="width: 100%">
         <el-table-column prop="recordDate" label="日期" width="130" />
         <el-table-column prop="weightKg" label="体重(kg)" width="100" />
@@ -92,7 +92,7 @@
         <el-table-column label="BMI" width="100">
           <template #default="{ row }">
             <span>{{ row.bmi ?? '--' }}</span>
-            <el-tag v-if="row.bmiLevel" size="small" :type="bmiTagType(row.bmiLevel)" effect="plain" style="margin-left: 6px">{{ row.bmiLevel }}</el-tag>
+            <el-tag v-if="row.bmiLevel" size="small" :type="bmiTagType(row.bmiLevel)" effect="plain" class="bmi-tag">{{ row.bmiLevel }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column prop="muscleMass" label="肌肉(kg)" width="100" />
@@ -178,10 +178,16 @@ const chartOption = computed(() => {
     tooltip: { trigger: 'axis' },
     legend: { data: ['体重(kg)', '体脂率(%)'] },
     grid: { left: 50, right: 50, top: 40, bottom: 30 },
-    xAxis: { type: 'category', data: dates, boundaryGap: false },
+    xAxis: {
+      type: 'category',
+      data: dates,
+      boundaryGap: false,
+      axisLine: { lineStyle: { color: '#e6eaee' } },
+      axisLabel: { color: '#7b8794' }
+    },
     yAxis: [
-      { type: 'value', name: '体重(kg)', position: 'left' },
-      { type: 'value', name: '体脂率(%)', position: 'right' }
+      { type: 'value', name: '体重(kg)', position: 'left', axisLine: { lineStyle: { color: '#e6eaee' } }, axisLabel: { color: '#7b8794' }, splitLine: { lineStyle: { color: '#eef1f4' } } },
+      { type: 'value', name: '体脂率(%)', position: 'right', axisLine: { lineStyle: { color: '#e6eaee' } }, axisLabel: { color: '#7b8794' }, splitLine: { show: false } }
     ],
     series: [
       {
@@ -189,8 +195,9 @@ const chartOption = computed(() => {
         type: 'line',
         smooth: true,
         data: weights,
-        itemStyle: { color: '#67c23a' },
-        areaStyle: { opacity: 0.12 }
+        itemStyle: { color: '#0e9f8b' },
+        lineStyle: { width: 3, color: '#0e9f8b' },
+        areaStyle: { color: 'rgba(14,159,139,0.12)' }
       },
       {
         name: '体脂率(%)',
@@ -198,7 +205,8 @@ const chartOption = computed(() => {
         smooth: true,
         yAxisIndex: 1,
         data: fats,
-        itemStyle: { color: '#e6a23c' }
+        itemStyle: { color: '#e8a33d' },
+        lineStyle: { width: 2, color: '#e8a33d' }
       }
     ]
   }
@@ -262,23 +270,57 @@ onMounted(async () => {
 .stat {
   flex: 1;
   min-width: 120px;
-  background: #f5f7fa;
-  border-radius: 8px;
+  background: var(--c-bg);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-md);
   padding: 16px;
   text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.stat .label { font-size: 13px; color: #909399; }
-.stat .value { font-size: 28px; font-weight: 600; color: #303133; margin: 6px 0; }
-.stat .value.small { font-size: 16px; }
-.stat .unit { font-size: 14px; color: #909399; font-weight: 400; }
-.stat .delta { font-size: 13px; }
-.stat .delta.up { color: #f56c6c; }
-.stat .delta.down { color: #67c23a; }
+.stat:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--s-hover);
+}
+.stat .label {
+  font-size: 13px;
+  color: var(--c-text-sub);
+}
+.stat .value {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--c-text);
+  margin: 6px 0;
+}
+.stat .value.small {
+  font-size: 16px;
+}
+.stat .unit {
+  font-size: 14px;
+  color: var(--c-text-sub);
+  font-weight: 400;
+}
+.stat .delta {
+  font-size: 13px;
+}
+.stat .delta.up {
+  color: var(--c-danger);
+}
+.stat .delta.down {
+  color: var(--c-success);
+}
 .chart-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
 }
-.tip { font-size: 12px; color: #c0c4cc; }
+.tip {
+  font-size: 12px;
+  color: var(--c-text-muted);
+}
+.bmi-tag {
+  margin-left: 6px;
+}
 </style>
