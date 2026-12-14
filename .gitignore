@@ -35,3 +35,6 @@ application-prod.yml
 # ===== OS =====
 .DS_Store
 Thumbs.db
+
+# ===== 软著申报材料（含个人身份信息，不入库） =====
+软件著作权申请资料/
